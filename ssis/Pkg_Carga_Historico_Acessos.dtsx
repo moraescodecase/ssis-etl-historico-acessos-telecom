@@ -1,0 +1,1118 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/29/2026 12:30:08 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LOCALHOST"
+  DTS:CreatorName="ETL_Developer"
+  DTS:DTSID="{7E237E46-B372-4A57-9850-5A00068CF5D4}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.123"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{F5071ED6-216D-4825-92C0-DD0A99421EB2}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FFC_Historico_Acessos]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{18DC0225-6BF0-4B8B-B6FA-EFB319A3F8FA}"
+      DTS:ObjectName="FFC_Historico_Acessos">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\ETL_Historico_Acessos_Telecom\data\Historico_Acessos.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Data"
+              DTS:DTSID="{029A0363-0CE9-45ED-8F0D-4341FE1923AF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Serviço"
+              DTS:DTSID="{D7552023-5A47-4A9E-92FC-A36CBD3C99F3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Tipo do Acesso"
+              DTS:DTSID="{C41B7C08-6DA5-4CCC-B04E-06C5A4AC198C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Acessos"
+              DTS:DTSID="{5BA4BF21-67FD-43C8-B39A-204932B8E8F2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Densidade 100 Domicílios"
+              DTS:DTSID="{FFAAE09E-CF96-4D9A-9447-FB81AEDD701B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Densidade 100 Habitantes"
+              DTS:DTSID="{6FB81FBC-207E-4BBC-9C80-B99820C9B925}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Densidade 1000 Habitantes"
+              DTS:DTSID="{1BFD5BDC-59E4-4004-9FEE-CE205E970CE8}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.DW_Historico_Acessos_Telecom1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CD0203D9-6774-4F54-BE31-E340BF06E010}"
+      DTS:ObjectName="localhost.DW_Historico_Acessos_Telecom1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=DW_Historico_Acessos_Telecom;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Carga_Historico_Acessos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{6FF7FCEB-AAAA-4895-88F8-AEECFE2AFC0D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Carga_Historico_Acessos"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="ADO_DST_TP3_Historico_Acessos"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."HIST_ACESSO_TELEC_BRASIL"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Connections[IDbConnection]"
+                  connectionManagerID="{AF55E97F-C845-45C1-A919-62D54A2125C3}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.DW_Historico_Acessos_Telecom]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].Columns[ano_historico]"
+                      cachedDataType="i4"
+                      cachedName="ano_historico"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[ANO_HISTORICO]"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Output].Columns[ano_historico]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].Columns[Serviço]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Serviço"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[NM_SERVIÇO]"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Serviço]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].Columns[Tipo do Acesso]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Tipo do Acesso"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[NM_TIPO_ACESSO]"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Tipo do Acesso]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].Columns[acessos_int]"
+                      cachedDataType="i4"
+                      cachedName="acessos_int"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[NU_ACESSOS]"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[acessos_int]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].Columns[densidade_100_domicilios_real]"
+                      cachedDataType="r4"
+                      cachedName="densidade_100_domicilios_real"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[VL_DENSIDADE_100_DOMICÍLIOS]"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_100_domicilios_real]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].Columns[densidade_100_habitantes_real]"
+                      cachedDataType="r4"
+                      cachedName="densidade_100_habitantes_real"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[VL_DENSIDADE_100_HABITANTES]"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_100_habitantes_real]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].Columns[densidade_1000_habitantes_real]"
+                      cachedDataType="r4"
+                      cachedName="densidade_1000_habitantes_real"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[VL_DENSIDADE_1000_HABITANTES]"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_1000_habitantes_real]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[CD_HIST_ACESSO_TELEC_BRASIL]"
+                      dataType="i4"
+                      name="CD_HIST_ACESSO_TELEC_BRASIL" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[NM_SERVIÇO]"
+                      dataType="wstr"
+                      length="50"
+                      name="NM_SERVIÇO" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[NM_TIPO_ACESSO]"
+                      dataType="wstr"
+                      length="50"
+                      name="NM_TIPO_ACESSO" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[NU_ACESSOS]"
+                      dataType="i4"
+                      name="NU_ACESSOS" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[VL_DENSIDADE_100_DOMICÍLIOS]"
+                      dataType="r4"
+                      name="VL_DENSIDADE_100_DOMICÍLIOS" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[VL_DENSIDADE_100_HABITANTES]"
+                      dataType="r4"
+                      name="VL_DENSIDADE_100_HABITANTES" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[VL_DENSIDADE_1000_HABITANTES]"
+                      dataType="r4"
+                      name="VL_DENSIDADE_1000_HABITANTES" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input].ExternalColumns[ANO_HISTORICO]"
+                      dataType="i4"
+                      name="ANO_HISTORICO" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="CSPL_Apenas_Ano"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Inputs[Conditional Split Input].Columns[Data]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Data"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Data]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Outputs[Case Ano]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Case Ano"
+                  synchronousInputId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[LEN]([RTRIM]([LTRIM](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Data]}))) == 4</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">LEN(RTRIM(LTRIM(Data))) == 4</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER_Ano_Historico"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Inputs[Derived Column Input].Columns[Data]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Data"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Data]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Output].Columns[ano_historico]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Output].Columns[ano_historico]"
+                      name="ano_historico"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Data]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)Data</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER_Conversao_Numericos"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Inputs[Derived Column Input].Columns[Acessos]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Acessos"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Acessos]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Inputs[Derived Column Input].Columns[Densidade 100 Domicílios]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Densidade 100 Domicílios"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Domicílios]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Inputs[Derived Column Input].Columns[Densidade 100 Habitantes]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Densidade 100 Habitantes"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Habitantes]" />
+                    <inputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Inputs[Derived Column Input].Columns[Densidade 1000 Habitantes]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Densidade 1000 Habitantes"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 1000 Habitantes]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[acessos_int]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[acessos_int]"
+                      name="acessos_int"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Acessos]}) || [LEN]([TRIM](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Acessos]})) == 0) ? NULL(DT_I4) : (DT_I4)#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Acessos]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL(Acessos) || LEN(TRIM(Acessos)) == 0) ? NULL(DT_I4) : (DT_I4)Acessos</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_100_domicilios_real]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_100_domicilios_real]"
+                      name="densidade_100_domicilios_real"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Domicílios]}) || [LEN]([TRIM](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Domicílios]})) == 0) ? NULL(DT_R4) : (DT_R4)[REPLACE](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Domicílios]},",",".")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL([Densidade 100 Domicílios]) || LEN(TRIM([Densidade 100 Domicílios])) == 0) ? NULL(DT_R4) : (DT_R4)REPLACE([Densidade 100 Domicílios],",",".")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_100_habitantes_real]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_100_habitantes_real]"
+                      name="densidade_100_habitantes_real"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Habitantes]}) || [LEN]([TRIM](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Habitantes]})) == 0) ? NULL(DT_R4) : (DT_R4)[REPLACE](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Habitantes]},",",".")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL([Densidade 100 Habitantes]) || LEN(TRIM([Densidade 100 Habitantes])) == 0) ? NULL(DT_R4) : (DT_R4)REPLACE([Densidade 100 Habitantes],",",".")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_1000_habitantes_real]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output].Columns[densidade_1000_habitantes_real]"
+                      name="densidade_1000_habitantes_real"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">([ISNULL](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 1000 Habitantes]}) || [LEN]([TRIM](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 1000 Habitantes]})) == 0) ? NULL(DT_R4) : (DT_R4)[REPLACE](#{Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 1000 Habitantes]},",",".")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(ISNULL([Densidade 1000 Habitantes]) || LEN(TRIM([Densidade 1000 Habitantes])) == 0) ? NULL(DT_R4) : (DT_R4)REPLACE([Densidade 1000 Habitantes],",",".")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="FF_SRC_Historico_Acessos"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FFC_Historico_Acessos]"
+                  connectionManagerRefId="Package.ConnectionManagers[FFC_Historico_Acessos]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Data]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Data]"
+                      length="50"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Data]"
+                      name="Data"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Serviço]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Serviço]"
+                      length="50"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Serviço]"
+                      name="Serviço"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Tipo do Acesso]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Tipo do Acesso]"
+                      length="50"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Tipo do Acesso]"
+                      name="Tipo do Acesso"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Acessos]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Acessos]"
+                      length="50"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Acessos]"
+                      name="Acessos"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Domicílios]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Densidade 100 Domicílios]"
+                      length="50"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Domicílios]"
+                      name="Densidade 100 Domicílios"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Habitantes]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Densidade 100 Habitantes]"
+                      length="50"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 100 Habitantes]"
+                      name="Densidade 100 Habitantes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 1000 Habitantes]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Densidade 1000 Habitantes]"
+                      length="50"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].Columns[Densidade 1000 Habitantes]"
+                      name="Densidade 1000 Habitantes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Data]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Data" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Serviço]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Serviço" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Tipo do Acesso]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Tipo do Acesso" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Acessos]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Acessos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Densidade 100 Domicílios]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Densidade 100 Domicílios" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Densidade 100 Habitantes]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Densidade 100 Habitantes" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output].ExternalColumns[Densidade 1000 Habitantes]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Densidade 1000 Habitantes" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Carga_Historico_Acessos.Paths[Case Ano]"
+              endId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Inputs[Derived Column Input]"
+              name="Case Ano"
+              startId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Outputs[Case Ano]" />
+            <path
+              refId="Package\DFT_Carga_Historico_Acessos.Paths[Derived Column Output]"
+              endId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Carga_Historico_Acessos.Paths[Derived Column Output1]"
+              endId="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos.Inputs[ADO NET Destination Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Carga_Historico_Acessos.Paths[Flat File Source Output]"
+              endId="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano.Inputs[Conditional Split Input]"
+              name="Flat File Source Output"
+              startId="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Truncate_Tabela_Historico"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2F98370E-3608-408E-933F-A75B3E1501DB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Truncate_Tabela_Historico"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CD0203D9-6774-4F54-BE31-E340BF06E010}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [DBO].[HIST_ACESSO_TELEC_BRASIL]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{DC51FF69-9F34-405A-989B-4DBA8A761AF1}"
+      DTS:From="Package\SQL_Truncate_Tabela_Historico"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT_Carga_Historico_Acessos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="220,41.6"
+          Id="Package\DFT_Carga_Historico_Acessos"
+          TopLeft="346.428577328215,168.235296477084" />
+        <NodeLayout
+          Size="228.8,41.6"
+          Id="Package\SQL_Truncate_Tabela_Historico"
+          TopLeft="344.285720148865,253.882356501781" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="457.55714873854,253.882356501781">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-44.047060024697"
+              Start="0,0"
+              End="0,-36.547060024697">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-36.547060024697" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Carga_Historico_Acessos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\DFT_Carga_Historico_Acessos\DER_Conversao_Numericos"
+          TopLeft="310,332.307692307692" />
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\DFT_Carga_Historico_Acessos\CSPL_Apenas_Ano"
+          TopLeft="335.333333333333,154" />
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\DFT_Carga_Historico_Acessos\DER_Ano_Historico"
+          TopLeft="332,241.333333333333" />
+        <NodeLayout
+          Size="204,41.6"
+          Id="Package\DFT_Carga_Historico_Acessos\FF_SRC_Historico_Acessos"
+          TopLeft="308.333333333333,59" />
+        <NodeLayout
+          Size="237.6,41.6"
+          Id="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos"
+          TopLeft="292.153846153846,441.025641025641" />
+        <EdgeLayout
+          Id="Package\DFT_Carga_Historico_Acessos.Paths[Derived Column Output1]"
+          TopLeft="412.476923076923,373.907692307692">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,67.117948717949"
+              Start="0,0"
+              End="0,59.617948717949">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.617948717949" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Carga_Historico_Acessos.Paths[Derived Column Output]"
+          TopLeft="415.2,282.933333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.3743589743589"
+              Start="0,0"
+              End="0,41.8743589743589">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.8743589743589" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Carga_Historico_Acessos.Paths[Case Ano]"
+          TopLeft="417.266666666667,195.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.7333333333334"
+              Start="0,0"
+              End="0,38.2333333333334">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.2333333333334" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-21.25955078125,14.3398111979167,42.5191015625,9.5537109375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Carga_Historico_Acessos.Paths[Flat File Source Output]"
+          TopLeft="414.233333333333,100.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.4"
+              Start="0,0"
+              End="0,45.9">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.9" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Carga_Historico_Acessos\ADO_DST_TP3_Historico_Acessos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

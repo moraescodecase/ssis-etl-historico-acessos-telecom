@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.DW_Historico_Acessos_Telecom"
+  DTS:DTSID="{AF55E97F-C845-45C1-A919-62D54A2125C3}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=DW_Historico_Acessos_Telecom;Integrated Security=True;Application Name=SSIS-ETL_Historico_Acessos_Telecom-{AF55E97F-C845-45C1-A919-62D54A2125C3}localhost.DW_Historico_Acessos_Telecom;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
